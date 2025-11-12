@@ -1,12 +1,18 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
+import { Component, signal, ViewChild } from '@angular/core';
+import { Game } from './game/game';
+import { InfoModal } from './info-modal/info-modal';
+import { AutoplayModal } from "./autoplay-modal/autoplay-modal";
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  standalone: true,
+  imports: [Game, InfoModal, AutoplayModal],
+  template: `
+    <app-game></app-game>
+    <app-info-modal></app-info-modal>
+    <app-autoplay-modal></app-autoplay-modal>
+  `
 })
 export class App {
-  protected readonly title = signal('slot_machine_2');
+ 
 }
+

@@ -1,0 +1,53 @@
+@if (isVisible()) {
+  <div class="modal-backdrop" (click)="close()"></div>
+
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="close()">X</button>
+
+    <h2 class="modal-title">AUTOPLAY</h2>
+
+    <!-- Autoplay Buttons -->
+    <div class="autoplay-buttons">
+      @for (option of autoplayOptions; track option) {
+        <button
+          [class.active]="selectedAutoplay() === option"
+          (click)="selectAutoplay(option)">
+          {{ option }}
+        </button>
+      }
+    </div>
+
+    <!-- Toggle Switches -->
+    @for (toggle of toggleOptions(); track toggle.label) {
+      <div class="toggle-row">
+        <label>{{ toggle.label }}</label>
+        <div
+          class="toggle-switch"
+          [class.active]="toggle.value"
+          (click)="toggleSwitch(toggle.label)">
+        </div>
+      </div>
+    }
+
+    <!-- Input Fields -->
+    @for (field of inputFields(); track field.label) {
+      <div class="input-row">
+        <label>{{ field.label }}</label>
+        <input
+          type="number"
+          value="{{ field.value }}"
+          step="0.01"
+          (input)="updateInput(field.label, $any($event.target).valueAsNumber)"
+        />
+      </div>
+    }
+
+    <!-- Confirm Button -->
+    <button class="confirm-btn" (click)="confirm()">Confirm</button>
+  </div>
+}
+
+
+
+
+

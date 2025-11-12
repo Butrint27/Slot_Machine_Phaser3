@@ -1,0 +1,19 @@
+@if (visible) {
+  <div class="info-modal-backdrop" (click)="close()">
+    <div class="info-modal" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="close()" aria-label="Close">✕</button>
+
+      <h2 class="title">GAME RULES</h2>
+
+      <div class="icons-grid">
+        @for (ic of icons; track $index) {
+          <div class="icon-row">
+            <img class="icon-img" [src]="ic.key" [alt]="'icon-' + ic.key" />
+            <div class="icon-label" [innerHTML]="formatLabel(ic.label)"></div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}
+

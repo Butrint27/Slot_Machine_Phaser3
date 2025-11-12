@@ -1,0 +1,84 @@
+/* Backdrop covering the whole viewport */
+.info-modal-backdrop {
+  position: fixed;
+  inset: 0;                 /* top:0; right:0; bottom:0; left:0; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+  padding: 20px;
+}
+
+/* Modal box (like your black rectangle) */
+.info-modal {
+  position: relative;
+  width: min(920px, 92vw);
+  max-height: 90vh;
+  background: rgba(0, 0, 0, 0.98);
+  border-radius: 8px;
+  padding: 28px 32px;
+  color: #ffffff;
+  overflow: auto;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.7);
+}
+
+/* Title */
+.title {
+  text-align: center;
+  color: #f3bb4b;
+  margin: 4px 0 20px;
+  font-weight: 700;
+  font-family: Arial, sans-serif;
+  font-size: clamp(16px, 3.2vw, 28px);
+}
+
+/* Close button (top-right) */
+.close-btn {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* Responsive grid for icons: will wrap */
+.icons-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  align-items: start;
+}
+
+/* Each icon block (image + label) */
+.icon-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* Image size responsive */
+.icon-img {
+  width: clamp(64px, 10vw, 120px);
+  height: auto;
+  object-fit: contain;
+  flex: 0 0 auto;
+  margin-left: 50px; /* i added this code */
+}
+
+/* Label — allow line breaks via innerHTML */
+.icon-label {
+  font-family: Arial, sans-serif;
+  font-size: clamp(12px, 1.6vw, 18px);
+  white-space: pre-line;
+  color: #fff;
+}
+
+/* Special: center single last icon (if you want) */
+.icon-row.single {
+  justify-content: center;
+}
